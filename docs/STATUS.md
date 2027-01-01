@@ -63,7 +63,7 @@ Stand: 01.01.2027
 - **CC-074 fertig (31.12.2026):** Nach dem Einlegen erscheinen Vorschläge von MusicBrainz ohne Klick, zuerst über die Disc-ID, sonst über ähnliche Tracklängen. Bei mehreren Ausgaben entscheidet der Nutzer mit Land, Datum, Label, Katalognummer und Strichcode. Die Titel stehen danach in der Trackliste, in Dateinamen und Tags.
   - Echte CDs fragen MusicBrainz seit dem 01.01.2027 nach dem Einlegen von selbst (D65). Gesendet wird nur das Inhaltsverzeichnis. **Noch nie echt gelaufen:** geprüft nur mit selbst erzeugten Antworten.
   - Eine simulierte CD bringt ihre Antwort mit: `cd.musicbrainz.json` neben `cd.toml`, Beispiel `apps/desktop/demo/scratched.musicbrainz.json`.
-  - Offen: Die App hat noch keinen Schalter, der MusicBrainz abstellt.
+  - Der Schalter „Namen und Titelbild online suchen“ im Bereich „Album“ stellt MusicBrainz und das Cover Art Archive zusammen ab, auch ohne eingelegte CD (D66). Geprüft im echten Fenster mit vorgetäuschtem Laufwerk: Ausgeschaltet wird auch nach einem Neuladen nichts gefragt.
 - **CC-100 fertig (30.12.2026):** Reparatur mit CTDB-Parität (D49). Die CD mit dem Strich, frisch gelesen: 13 von 14 Tracks bestätigt und bitgleich mit `rip4`. In Track 1 bleiben 2 falsche Samples in Sektor 5, den CTDB nicht abdeckt; der Sektor ist als unsicher gemeldet. Ohne Reparatur waren es 20.950 Samples. Zahlen in [measurement-real-drive.md](measurement-real-drive.md).
   - Dabei behoben: Die Engine beendete die Reparatur, sobald ein einziger Track repariert war.
   - Die Reparatur läuft als Standard vor dem Neulesen (D50): dieselbe CD in 4:20 statt 30:43 Minuten, Ergebnis bitgleich. Umstellbar in der App („Reparaturversuch zuerst“) und mit `--repair last`.

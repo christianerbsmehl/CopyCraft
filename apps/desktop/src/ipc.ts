@@ -30,16 +30,17 @@ export const readDisc = (source: Source) => invoke<DiscView>("disc", { source })
 /** The interrupted rip in a folder, if there is one. */
 export const findUnfinished = (folder: string) =>
   invoke<UnfinishedView | null>("unfinished", { folder });
-/** What the disc in the window is called. */
-export const findNames = (source: Source) => invoke<NamesView>("names", { source });
+/** What the disc in the window is called. Without `online` no service is asked. */
+export const findNames = (source: Source, online: boolean) =>
+  invoke<NamesView>("names", { source, online });
 /** The album of the disc in the window as the owner left it. */
 export const findAlbum = (source: Source) => invoke<AlbumView | null>("album", { source });
 /** Answers why it could not be kept. */
 export const keepAlbum = (source: Source, album: AlbumView) =>
   invoke<string | null>("keep_album", { source, album });
 /** The front of the disc in the window: the owner's picture, otherwise that of the edition. */
-export const findCover = (source: Source, release: string | null) =>
-  invoke<CoverView>("cover", { source, release });
+export const findCover = (source: Source, release: string | null, online: boolean) =>
+  invoke<CoverView>("cover", { source, release, online });
 export const takeCover = (bytes: Uint8Array) => invoke<PictureView>("take_cover", bytes);
 /** Answers why it could not be kept. */
 export const keepCover = (source: Source, choice: CoverChoice) =>

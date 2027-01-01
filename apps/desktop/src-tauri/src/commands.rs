@@ -58,8 +58,11 @@ impl Jobs {
         self.now.lock().unwrap_or_else(PoisonError::into_inner)
     }
 
-    /// `None`: nobody may be asked.
-    fn names(&self) -> Option<&Names> {
+    /// `None`: nobody may be asked. `allowed` is what the owner says.
+    fn names(&self, allowed: bool) -> Option<&Names> {
+        if !allowed {
+            return None;
+        }
         let online = || Names::online(copycraft_library::default_path().as_deref());
         self.names.get_or_init(online).as_ref()
     }
@@ -169,10 +172,10 @@ pub fn unfinished(jobs: State<'_, Jobs>, folder: PathBuf) -> Option<UnfinishedVi
 
 /// Who made the disc in the window and what its tracks are called. Leaves the drive alone.
 #[tauri::command(async)]
-pub fn names(jobs: State<'_, Jobs>, source: Source) -> NamesView {
+pub fn names(jobs: State<'_, Jobs>, source: Source, online: bool) -> NamesView {
     let disc = jobs.now().disc.clone();
     disc.map_or(NamesView::Off, |disc| {
-        work::names(&source, &disc, || jobs.names())
+        work::names(&source, &disc, || jobs.names(online))
     })
 }
 
@@ -192,7 +195,12 @@ pub fn keep_album(jobs: State<'_, Jobs>, source: Source, album: AlbumView) -> Op
 
 /// The front of the disc in the window: the owner's picture, otherwise that of the edition.
 #[tauri::command(async)]
-pub fn cover(jobs: State<'_, Jobs>, source: Source, release: Option<String>) -> CoverView {
+pub fn cover(
+    jobs: State<'_, Jobs>,
+    source: Source,
+    release: Option<String>,
+    online: bool,
+) -> CoverView {
     let Some(disc) = jobs.now().disc.clone() else {
         return CoverView::default();
     };
@@ -204,7 +212,7 @@ pub fn cover(jobs: State<'_, Jobs>, source: Source, release: Option<String>) -> 
             problem: None,
         };
     }
-    match work::front(&source, release.as_deref(), || jobs.names()) {
+    match work::front(&source, release.as_deref(), || jobs.names(online)) {
         Ok(found) => CoverView {
             picture: found.map(|cover| jobs.show(cover)),
             ..CoverView::default()
@@ -307,4 +315,16 @@ pub fn cancel(jobs: State<'_, Jobs>) {
 #[tauri::command]
 pub fn finish(jobs: State<'_, Jobs>) {
     jobs.finish();
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn whoever_says_no_is_not_even_connected() {
+        let jobs = Jobs::new(None);
+        assert!(jobs.names(false).is_none());
+        assert!(jobs.names.get().is_none());
+    }
 }
