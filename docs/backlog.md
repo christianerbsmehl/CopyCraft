@@ -83,7 +83,7 @@ Stand: 29.12.2026 · Status: **freigegeben** · [spec.md](spec.md) · [kernel-sp
 
 ## M5: Oberfläche
 
-**Stand 01.01.2027:** CC-070 und CC-071 fertig. CC-072 fertig auf x64 und ARM64. CC-073 fertig (D45). CC-077 fertig am 31.12.2026, auch der Klick auf eine Stelle (R-U2). CC-074 fertig am 31.12.2026 mit selbst erzeugten Antworten; echte Anfragen warten auf eine Projektadresse (D54). CC-075 fertig am 01.01.2027 (D55). CC-076 fertig am 01.01.2027 mit selbst erzeugten Antworten (D62–D64); echte Anfragen warten wie bei CC-074.
+**Stand 01.01.2027:** CC-070 und CC-071 fertig. CC-072 fertig auf x64 und ARM64. CC-073 fertig (D45). CC-077 fertig am 31.12.2026, auch der Klick auf eine Stelle (R-U2). CC-074 fertig am 31.12.2026 mit selbst erzeugten Antworten; echte Anfragen seit 01.01.2027 erlaubt (D65). CC-075 fertig am 01.01.2027 (D55). CC-076 fertig am 01.01.2027 mit selbst erzeugten Antworten (D62–D65).
 
 **Aus M6, Stand 01.01.2027:** CC-091 fertig (D56–D60). CC-090 fertig (D61), das Cover in der App seit CC-076.
 

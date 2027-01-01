@@ -17,16 +17,12 @@ pub use http::Http;
 
 const PROGRAM: &str = concat!("CopyCraft/", env!("CARGO_PKG_VERSION"));
 
-/// Public address of the project. MusicBrainz wants one and is not asked without it. There is none
-/// yet, and private data never belong here.
-pub const CONTACT: Option<&str> = None;
+/// Public address of the project, which MusicBrainz asks for. Private data never belong here.
+const CONTACT: &str = "https://github.com/christianerbsmehl/CopyCraft";
 
 /// All that services learn about the program.
 pub fn user_agent() -> String {
-    match CONTACT {
-        Some(contact) => format!("{PROGRAM} ( {contact} )"),
-        None => PROGRAM.to_owned(),
-    }
+    format!("{PROGRAM} ( {CONTACT} )")
 }
 
 /// Refusals in a row after which a question is given up.

@@ -45,8 +45,8 @@ Stand: 01.01.2027
   - Die Bibliothek merkt sich die Angaben einer echten CD unter ihrer Disc-ID; beim nächsten Einlegen gehen sie jeder anderen Quelle vor (R-M1). Geprüft ohne echtes Laufwerk.
   - Die Bibliothek hat dafür Version 2. Beim ersten Öffnen entsteht eine Sicherung; ältere Fassungen von CopyCraft öffnen sie danach nicht mehr.
   - Während des Auslesens und im Ergebnis sind die Angaben nur zu lesen. In Dateinamen und Tags stehen sie seit CC-091 und CC-090.
-- **CC-076 fertig bis auf die Freigabe (01.01.2027):** Mit der gewählten Ausgabe erscheint ihr Titelbild ohne Klick (D62). Ein eigenes Bild aus einer Datei oder per Hineinziehen geht vor und wird für die CD gemerkt, „Entfernen“ ebenso (D63, D64).
-  - **Es geht keine Anfrage hinaus**, solange `CONTACT` leer ist, wie bei CC-074. Geprüft nur mit selbst erzeugten Antworten; die Adressen und Weiterleitungen stammen aus der Dokumentation des Dienstes.
+- **CC-076 fertig (01.01.2027):** Mit der gewählten Ausgabe erscheint ihr Titelbild ohne Klick (D62). Ein eigenes Bild aus einer Datei oder per Hineinziehen geht vor und wird für die CD gemerkt, „Entfernen“ ebenso (D63, D64).
+  - Echte CDs fragen das Archiv seit dem 01.01.2027 (D65). **Noch nie echt gelaufen:** geprüft nur mit selbst erzeugten Antworten; die Adressen und Weiterleitungen stammen aus der Dokumentation des Dienstes.
   - Hineinziehen ist mit nachgestellten Ereignissen im echten Fenster geprüft, noch nicht von Hand aus Explorer und Browser. WebP wird abgelehnt (CC-111).
   - Eine simulierte CD bringt ihr Bild mit: `cd.cover.jpg` oder `cd.cover.png` neben `cd.toml`.
   - Startet der Rip, bevor das Bild da ist, kommen die Dateien ohne Bild.
@@ -60,8 +60,8 @@ Stand: 01.01.2027
   - **Einschränkung:** Der Stand eines unterbrochenen Rips liegt im gewählten Ordner. Bis er fortgesetzt oder verworfen ist, braucht eine andere CD einen anderen Ordner.
   - Geprüft nur mit simulierten CDs.
 - **CC-077 fertig (31.12.2026):** Nach dem Auslesen nennt ein Klick auf das Bild eines Tracks Zeit, Sektoren, Ergebnis, Lesungen, C2 und Grund dieser Stelle (R-U2). „Vorige“ und „Nächste“ gehen alle auffälligen Stellen durch, auch per Tastatur. Im Simulator sind es genau die eingebauten Fehler. Die Zahl der Lesungen gibt es nur für Sektoren, bei denen etwas auffiel.
-- **CC-074 fertig bis auf die Freigabe (31.12.2026):** Nach dem Einlegen erscheinen Vorschläge von MusicBrainz ohne Klick, zuerst über die Disc-ID, sonst über ähnliche Tracklängen. Bei mehreren Ausgaben entscheidet der Nutzer mit Land, Datum, Label, Katalognummer und Strichcode. Die Titel stehen danach in der Trackliste, in Dateinamen und Tags.
-  - **Es geht keine Anfrage hinaus**, solange `CONTACT` in `crates/net/src/lib.rs` leer ist (D54). Geprüft nur mit selbst erzeugten Antworten.
+- **CC-074 fertig (31.12.2026):** Nach dem Einlegen erscheinen Vorschläge von MusicBrainz ohne Klick, zuerst über die Disc-ID, sonst über ähnliche Tracklängen. Bei mehreren Ausgaben entscheidet der Nutzer mit Land, Datum, Label, Katalognummer und Strichcode. Die Titel stehen danach in der Trackliste, in Dateinamen und Tags.
+  - Echte CDs fragen MusicBrainz seit dem 01.01.2027 nach dem Einlegen von selbst (D65). Gesendet wird nur das Inhaltsverzeichnis. **Noch nie echt gelaufen:** geprüft nur mit selbst erzeugten Antworten.
   - Eine simulierte CD bringt ihre Antwort mit: `cd.musicbrainz.json` neben `cd.toml`, Beispiel `apps/desktop/demo/scratched.musicbrainz.json`.
   - Offen: Die App hat noch keinen Schalter, der MusicBrainz abstellt.
 - **CC-100 fertig (30.12.2026):** Reparatur mit CTDB-Parität (D49). Die CD mit dem Strich, frisch gelesen: 13 von 14 Tracks bestätigt und bitgleich mit `rip4`. In Track 1 bleiben 2 falsche Samples in Sektor 5, den CTDB nicht abdeckt; der Sektor ist als unsicher gemeldet. Ohne Reparatur waren es 20.950 Samples. Zahlen in [measurement-real-drive.md](measurement-real-drive.md).
@@ -79,14 +79,12 @@ Stand: 01.01.2027
   - Prüfung: CTDB und AccurateRip v1/v2 an die Engine angebunden, auch bei anderer Pressung. Offset aus drei bekannten CDs. Alles nur mit selbst erzeugten Antworten geprüft, es ging keine Anfrage hinaus.
   - AccurateRip ist aus. CTDB fragt seit CC-053 von selbst.
   - Abweichungen D27–D35 in [spec.md](spec.md), Abschnitt 8.
-- **CI (01.01.2027):** zuletzt grün auf Linux, Windows x64 und Windows ARM64: Formatierung, Clippy, Tests, `cargo deny` und die Oberflächentests an der echten App. Das war Stand `bc36edc`.
-  - Stand `5aaa88d` ist rot: Rust-Tests und `cargo deny` bestehen, aber ein Oberflächentest auf ARM64 und vier auf x64 liefen in ihr Zeitlimit, auf x64 auch die 2-Sekunden-Grenze für den Abbruch, sonst beim Warten auf das Ende des Rips. Lokal bestehen sie. Das Speichern der verkratzten CD brauchte schon hier 12 bis 14 von erlaubten 20 Sekunden.
-  - Seitdem ist diese CD kürzer, und die Tests warten länger. Die 2 Sekunden für den Abbruch (R-U7) prüft nur noch der Lauf am eigenen Rechner, in der CI gelten 15. Ob die CI damit grün wird, zeigt der nächste Push.
+- **CI (01.01.2027):** grün auf Linux, Windows x64 und Windows ARM64: Formatierung, Clippy, Tests, `cargo deny` und die Oberflächentests an der echten App. Geprüft am Stand `39d16dd`.
+  - Stand `5aaa88d` war rot, weil Oberflächentests auf langsamen Runnern in ihr Zeitlimit liefen. Die verkratzte Test-CD ist seitdem kürzer, und die Tests warten länger. Die 2 Sekunden für den Abbruch (R-U7) prüft nur noch der Lauf am eigenen Rechner, in der CI gelten 15.
   - Auf den GitHub-Rechnern laufen die Jobs als Administrator. WebView2 nimmt Startargumente dort nur aus einer Windows-Richtlinie an; die CI setzt sie vor den Oberflächentests.
 
 ## Wartet auf Entscheidung
 
-- **Projektadresse für MusicBrainz:** Der Dienst verlangt eine Kennung mit Kontakt. Das öffentliche Repository kann sie sein, `CONTACT` ist aber noch leer. Erst mit einer Adresse dort fragt CopyCraft an.
 - **`AGENTS.md`, `CLAUDE.md`, `.gitattributes`:** fehlen noch. Das Anlegen wurde automatisch blockiert und braucht eine ausdrückliche Zustimmung.
 
 ## Als Nächstes
@@ -106,4 +104,4 @@ Stand: 01.01.2027
 - **CTDB:** an zwei CDs geprüft, eine davon mit Datentrack. Offen sind CDs, deren erster Track nicht bei Sektor 0 beginnt, und eine Reparatur mit 8 statt 16 Prüfworten.
 - **AccurateRip:** Kennungen bei Enhanced CDs und die Zählung in Sektor 450 sind ungeprüft (CC-055).
 - FLAC-Encoder: an echter Musik bisher nur die Größe einer CD gemessen (54,5 %), das Tempo nur an künstlichen Klängen.
-- Kennung für Dienste ist `CopyCraft/0.1.0` ohne Kontakt. Mit einer Adresse in `CONTACT` steht sie dahinter, auch bei CTDB.
+- Kennung für alle Dienste, auch CTDB, ist `CopyCraft/0.1.0 ( https://github.com/christianerbsmehl/CopyCraft )`.
