@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-spot"
+description = "Enables the spot command without any pre-configured scope."
+commands.allow = ["spot"]
+
+[[permission]]
+identifier = "deny-spot"
+description = "Denies the spot command without any pre-configured scope."
+commands.deny = ["spot"]

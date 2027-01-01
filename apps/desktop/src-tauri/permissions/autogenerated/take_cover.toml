@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-take-cover"
+description = "Enables the take_cover command without any pre-configured scope."
+commands.allow = ["take_cover"]
+
+[[permission]]
+identifier = "deny-take-cover"
+description = "Denies the take_cover command without any pre-configured scope."
+commands.deny = ["take_cover"]

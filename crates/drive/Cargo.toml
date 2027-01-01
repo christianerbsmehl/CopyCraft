@@ -1,0 +1,19 @@
+[package]
+name = "copycraft-drive"
+description = "Drive traits, SCSI/MMC commands and drive profile"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+publish = false
+
+[dependencies]
+copycraft-core.workspace = true
+serde.workspace = true
+thiserror.workspace = true
+
+[dev-dependencies]
+proptest.workspace = true
+
+[lints]
+workspace = true

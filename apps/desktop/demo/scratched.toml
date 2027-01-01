@@ -1,0 +1,123 @@
+# Eine zerkratzte CD zum Ausprobieren: 19 schwankende Stellen und ein Schaden, der sich immer gleich liest.
+seed = 5
+[disc]
+[[disc.tracks]]
+sectors = 23173
+[[disc.tracks]]
+sectors = 18365
+[[disc.tracks]]
+sectors = 16962
+[[disc.tracks]]
+sectors = 17625
+[[disc.tracks]]
+sectors = 16044
+[[disc.tracks]]
+sectors = 17366
+[[disc.tracks]]
+sectors = 17947
+[[disc.tracks]]
+sectors = 17818
+[[disc.tracks]]
+sectors = 20014
+[drive]
+c2 = { hit = 0.9 }
+[[faults]]
+kind = "flaky"
+rate = 0.0004
+from = 3000
+to = 3009
+[[faults]]
+kind = "flaky"
+rate = 0.0004
+from = 6877
+to = 6887
+[[faults]]
+kind = "flaky"
+rate = 0.0004
+from = 10231
+to = 10242
+[[faults]]
+kind = "flaky"
+rate = 0.02
+from = 14562
+to = 14574
+[[faults]]
+kind = "flaky"
+rate = 0.0004
+from = 18370
+to = 18383
+[[faults]]
+kind = "flaky"
+rate = 0.0004
+from = 21655
+to = 21669
+[[faults]]
+kind = "flaky"
+rate = 0.0004
+from = 25917
+to = 25932
+[[faults]]
+kind = "flaky"
+rate = 0.02
+from = 29656
+to = 29672
+[[faults]]
+kind = "flaky"
+rate = 0.0004
+from = 32872
+to = 32880
+[[faults]]
+kind = "flaky"
+rate = 0.0004
+from = 37065
+to = 37074
+[[faults]]
+kind = "flaky"
+rate = 0.0004
+from = 40735
+to = 40745
+[[faults]]
+kind = "flaky"
+rate = 0.02
+from = 43882
+to = 43893
+[[faults]]
+kind = "flaky"
+rate = 0.0004
+from = 48006
+to = 48018
+[[faults]]
+kind = "flaky"
+rate = 0.0004
+from = 51607
+to = 51620
+[[faults]]
+kind = "flaky"
+rate = 0.0004
+from = 54685
+to = 54699
+[[faults]]
+kind = "flaky"
+rate = 0.02
+from = 58740
+to = 58755
+[[faults]]
+kind = "flaky"
+rate = 0.0004
+from = 62272
+to = 62288
+[[faults]]
+kind = "flaky"
+rate = 0.0004
+from = 65281
+to = 65289
+[[faults]]
+kind = "flaky"
+rate = 0.0004
+from = 69267
+to = 69276
+[[faults]]
+kind = "stuck"
+bytes = 2
+from = 120000
+to = 120060

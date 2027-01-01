@@ -1,0 +1,84 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/core",
+    "crates/drive",
+    "crates/drive-sim",
+    "crates/scsi-win",
+    "crates/rip",
+    "crates/verify",
+    "crates/net",
+    "crates/metadata",
+    "crates/encode",
+    "crates/report",
+    "crates/library",
+    "crates/session",
+    "crates/cli",
+    "apps/desktop/src-tauri",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+license = "GPL-3.0-or-later"
+rust-version = "1.88"
+
+[workspace.dependencies]
+crc32fast = "1.5"
+proptest = "1"
+rusqlite = { version = "0.44", features = ["bundled"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha1 = "0.10"
+tauri = "2"
+tauri-build = "2"
+tauri-plugin-dialog = "2"
+tempfile = "3"
+thiserror = "2"
+toml = "0.9"
+ts-rs = "12"
+copycraft-core = { path = "crates/core" }
+copycraft-drive = { path = "crates/drive" }
+copycraft-drive-sim = { path = "crates/drive-sim" }
+copycraft-encode = { path = "crates/encode" }
+copycraft-library = { path = "crates/library" }
+copycraft-metadata = { path = "crates/metadata" }
+copycraft-net = { path = "crates/net" }
+copycraft-report = { path = "crates/report" }
+copycraft-rip = { path = "crates/rip" }
+copycraft-scsi-win = { path = "crates/scsi-win" }
+copycraft-session = { path = "crates/session" }
+copycraft-verify = { path = "crates/verify" }
+
+# Line tables are enough for backtraces and keep target/ small.
+[profile.dev]
+debug = "line-tables-only"
+
+# The desktop app is tried out in this profile, and a simulated rip should not take minutes.
+# Without the first one, encoding a whole disc takes minutes, too.
+[profile.dev.package."*"]
+opt-level = 2
+[profile.dev.package.copycraft-core]
+opt-level = 2
+[profile.dev.package.copycraft-drive]
+opt-level = 2
+[profile.dev.package.copycraft-drive-sim]
+opt-level = 2
+[profile.dev.package.copycraft-encode]
+opt-level = 2
+[profile.dev.package.copycraft-rip]
+opt-level = 2
+[profile.dev.package.copycraft-verify]
+opt-level = 2
+[profile.dev.package.copycraft-app]
+opt-level = 2
+
+# The simulator and the acceptance series push gigabytes of samples through the engine.
+[profile.test]
+opt-level = 2
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+
+[workspace.lints.clippy]
+all = { level = "warn", priority = -1 }

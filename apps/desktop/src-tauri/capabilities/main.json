@@ -1,0 +1,26 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "main",
+  "description": "Everything the only window may do: the commands of the app and two system dialogs. No files, no shell, no network.",
+  "windows": ["main"],
+  "permissions": [
+    "allow-start-source",
+    "allow-drives",
+    "allow-disc",
+    "allow-unfinished",
+    "allow-names",
+    "allow-album",
+    "allow-keep-album",
+    "allow-settings",
+    "allow-keep-settings",
+    "allow-cover",
+    "allow-take-cover",
+    "allow-keep-cover",
+    "allow-plan",
+    "allow-rip",
+    "allow-spot",
+    "allow-cancel",
+    "allow-finish",
+    "dialog:allow-open"
+  ]
+}

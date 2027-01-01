@@ -1,0 +1,142 @@
+name: CI
+
+on:
+  # A branch with a pull request runs through `pull_request` only.
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  # Everything that needs no compiled Rust, for a quick answer.
+  lint:
+    name: lint
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: dtolnay/rust-toolchain@e3de266d830a87de7ef0d2a8fd0427848d6e58f1 # stable
+        with:
+          components: rustfmt
+      - run: cargo fmt --all --check
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: apps/desktop/package-lock.json
+      - run: npm ci
+        working-directory: apps/desktop
+      - run: npm run lint
+        working-directory: apps/desktop
+      - run: npm run build
+        working-directory: apps/desktop
+
+  # Both Windows targets natively. Linux builds everything except the Windows crate, which keeps
+  # the engine free of Windows (docs/spec.md, section 6). Pull requests skip ARM64 to stay quick.
+  rust:
+    name: rust (${{ matrix.name }})
+    runs-on: ${{ matrix.name == 'linux' && 'ubuntu-latest' || matrix.name == 'windows-arm64' && 'windows-11-arm' || 'windows-latest' }}
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        name: ${{ fromJSON(github.event_name == 'pull_request' && '["windows-x64", "linux"]' || '["windows-x64", "windows-arm64", "linux"]') }}
+    env:
+      PACKAGES: ${{ matrix.name == 'linux' && '--workspace --exclude copycraft-scsi-win --exclude copycraft-app' || '--workspace' }}
+      HOST: ${{ matrix.name == 'linux' && 'x86_64-unknown-linux-gnu' || matrix.name == 'windows-arm64' && 'aarch64-pc-windows-msvc' || 'x86_64-pc-windows-msvc' }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+
+      - uses: dtolnay/rust-toolchain@e3de266d830a87de7ef0d2a8fd0427848d6e58f1 # stable
+        with:
+          components: clippy
+
+      # An emulated toolchain would pass the tests and still miss the point of a native target.
+      - name: Toolchain is native
+        # A block, because a colon followed by a space ends a plain YAML value.
+        run: |
+          rustc -vV | grep -x "host: $HOST"
+
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2
+        with:
+          save-if: ${{ github.ref == 'refs/heads/main' }}
+
+      - name: cargo clippy
+        run: cargo clippy $PACKAGES --all-targets --locked -- -D warnings
+
+      # Includes the workspace rules (unsafe only in scsi-win) and the acceptance series of the engine.
+      - name: cargo test
+        run: cargo test $PACKAGES --locked
+
+      # The test of the app writes them. Whoever changes a type in Rust has to commit both sides.
+      - name: TypeScript types are up to date
+        if: runner.os == 'Windows'
+        run: git diff --exit-code apps/desktop/src/bindings
+
+  # The real app with a simulated drive, on both targets. Takes too long for every pull request.
+  desktop:
+    name: desktop (${{ matrix.name }})
+    if: github.event_name != 'pull_request'
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: windows-x64
+            os: windows-latest
+          - name: windows-arm64
+            os: windows-11-arm
+    defaults:
+      run:
+        working-directory: apps/desktop
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: dtolnay/rust-toolchain@e3de266d830a87de7ef0d2a8fd0427848d6e58f1 # stable
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2
+        with:
+          save-if: ${{ github.ref == 'refs/heads/main' }}
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: apps/desktop/package-lock.json
+      - run: npm ci
+      - run: npm run app
+      # The jobs run as administrator, and there WebView2 takes its arguments only from a policy.
+      - name: Open the app to Playwright
+        run: |
+          $key = 'HKLM:\SOFTWARE\Policies\Microsoft\Edge\WebView2\AdditionalBrowserArguments'
+          New-Item -Force $key | Out-Null
+          Set-ItemProperty $key 'copycraft-app.exe' '--remote-debugging-port=0 --lang=en-US'
+      - run: npm run e2e -- --trace off
+
+  # The only check the branch rules name, so that jobs can change without touching the rules.
+  passed:
+    name: CI passed
+    if: always()
+    needs: [lint, rust, desktop]
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - if: contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled')
+        run: exit 1

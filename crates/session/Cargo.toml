@@ -1,0 +1,29 @@
+[package]
+name = "copycraft-session"
+description = "Workflow from inserting a disc to the finished file"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+publish = false
+
+[dependencies]
+copycraft-core.workspace = true
+copycraft-drive.workspace = true
+copycraft-drive-sim.workspace = true
+copycraft-encode.workspace = true
+copycraft-library.workspace = true
+copycraft-metadata.workspace = true
+copycraft-net.workspace = true
+copycraft-report.workspace = true
+copycraft-rip.workspace = true
+copycraft-verify.workspace = true
+serde.workspace = true
+thiserror.workspace = true
+
+[dev-dependencies]
+crc32fast.workspace = true
+tempfile.workspace = true
+
+[lints]
+workspace = true

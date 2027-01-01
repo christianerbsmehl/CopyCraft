@@ -1,0 +1,152 @@
+{
+ "releases": [
+  {
+   "id": "demo-1",
+   "title": "Kratzspuren",
+   "artist-credit": [
+    {
+     "name": "Die Erfundenen",
+     "joinphrase": ""
+    }
+   ],
+   "date": "1998",
+   "country": "DE",
+   "barcode": "0000000000017",
+   "label-info": [
+    {
+     "catalog-number": "ERF 1",
+     "label": {
+      "name": "Erfunden"
+     }
+    }
+   ],
+   "media": [
+    {
+     "position": 1,
+     "track-count": 9,
+     "tracks": [
+      {
+       "position": 1,
+       "title": "Anlauf",
+       "length": 308973
+      },
+      {
+       "position": 2,
+       "title": "Spirale",
+       "length": 244866
+      },
+      {
+       "position": 3,
+       "title": "Erste Rille",
+       "length": 226160
+      },
+      {
+       "position": 4,
+       "title": "Leiser Kratzer",
+       "length": 235000
+      },
+      {
+       "position": 5,
+       "title": "Zwischenton",
+       "length": 213920
+      },
+      {
+       "position": 6,
+       "title": "Umdrehung",
+       "length": 231546
+      },
+      {
+       "position": 7,
+       "title": "Gegenlicht",
+       "length": 239293
+      },
+      {
+       "position": 8,
+       "title": "Staub",
+       "length": 237573
+      },
+      {
+       "position": 9,
+       "title": "Auslauf",
+       "length": 266853
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "demo-2",
+   "title": "Kratzspuren",
+   "artist-credit": [
+    {
+     "name": "Die Erfundenen",
+     "joinphrase": ""
+    }
+   ],
+   "date": "2012-03",
+   "country": "XE",
+   "disambiguation": "Neuauflage",
+   "label-info": [
+    {
+     "catalog-number": "ERF 1R",
+     "label": {
+      "name": "Erfunden"
+     }
+    }
+   ],
+   "media": [
+    {
+     "position": 1,
+     "track-count": 9,
+     "tracks": [
+      {
+       "position": 1,
+       "title": "Anlauf",
+       "length": 308973
+      },
+      {
+       "position": 2,
+       "title": "Spirale",
+       "length": 244866
+      },
+      {
+       "position": 3,
+       "title": "Erste Rille",
+       "length": 226160
+      },
+      {
+       "position": 4,
+       "title": "Leiser Kratzer",
+       "length": 235000
+      },
+      {
+       "position": 5,
+       "title": "Zwischenton",
+       "length": 213920
+      },
+      {
+       "position": 6,
+       "title": "Umdrehung",
+       "length": 231546
+      },
+      {
+       "position": 7,
+       "title": "Gegenlicht",
+       "length": 239293
+      },
+      {
+       "position": 8,
+       "title": "Staub",
+       "length": 237573
+      },
+      {
+       "position": 9,
+       "title": "Auslauf",
+       "length": 266853
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,19 @@
+[package]
+name = "copycraft-core"
+description = "Data types of CopyCraft: sectors, positions, TOC, confidence, parameters"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+publish = false
+
+[dependencies]
+serde.workspace = true
+sha1.workspace = true
+thiserror.workspace = true
+
+[dev-dependencies]
+proptest.workspace = true
+
+[lints]
+workspace = true

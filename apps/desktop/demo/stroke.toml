@@ -1,0 +1,33 @@
+# Eine CD mit zwei Strichen von innen nach außen, der zweite kürzer und schwächer.
+seed = 5
+[disc]
+[[disc.tracks]]
+sectors = 14250
+[[disc.tracks]]
+sectors = 18365
+[[disc.tracks]]
+sectors = 16962
+[[disc.tracks]]
+sectors = 17625
+[[disc.tracks]]
+sectors = 16044
+[drive]
+c2 = { hit = 0.9 }
+[[faults]]
+kind = "flaky"
+rate = 0.0006
+from = 1500
+to = 26000
+stroke = { angle = 60, width_mm = 1.5 }
+[[faults]]
+kind = "stuck"
+bytes = 3
+from = 40000
+to = 48000
+stroke = { angle = 60, width_mm = 0.5 }
+[[faults]]
+kind = "flaky"
+rate = 0.0003
+from = 52000
+to = 60000
+stroke = { angle = 190, width_mm = 0.7 }

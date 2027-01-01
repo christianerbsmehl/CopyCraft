@@ -1,0 +1,32 @@
+name: Something does not work
+description: Crashes, wrong rips, problems with a drive
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: How can we reproduce it?
+  - type: input
+    id: version
+    attributes:
+      label: Version of CopyCraft and Windows
+      placeholder: CopyCraft 0.1.0 x64, Windows 11
+    validations:
+      required: true
+  - type: input
+    id: drive
+    attributes:
+      label: Drive
+      description: As `copycraft drives` names it. Leave it empty if it does not matter.
+  - type: textarea
+    id: log
+    attributes:
+      label: Log
+      description: The log beside the files or the output of the command line. Please look through it for private data first.
+      render: text

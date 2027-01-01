@@ -1,0 +1,10 @@
+# Local working material
+/analysis/
+/PROMPT.md
+
+/target
+node_modules
+dist
+/apps/desktop/src-tauri/gen
+test-results
+*.log

@@ -1,0 +1,32 @@
+[package]
+name = "copycraft-scsi-win"
+description = "Windows SCSI pass-through"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+publish = false
+
+[dependencies]
+copycraft-core.workspace = true
+copycraft-drive.workspace = true
+windows-sys = { version = "0.101", features = [
+    "Win32_Foundation",
+    "Win32_Storage_FileSystem",
+    "Win32_Storage_IscsiDisc",
+    "Win32_System_Console",
+    "Win32_System_IO",
+    "Win32_System_WindowsProgramming",
+] }
+
+[dev-dependencies]
+windows-sys = { version = "0.101", features = ["Win32_System_Threading"] }
+
+# The one exception from the workspace lints (docs/spec.md, section 2): same rules,
+# but `unsafe` is possible and every block needs a SAFETY comment.
+[lints.rust]
+unsafe_code = "allow"
+
+[lints.clippy]
+all = { level = "warn", priority = -1 }
+undocumented_unsafe_blocks = "deny"

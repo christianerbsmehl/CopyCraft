@@ -1,0 +1,24 @@
+[package]
+name = "copycraft-encode"
+description = "FLAC, WAV and tags"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+publish = false
+
+[dependencies]
+copycraft-core.workspace = true
+crc32fast.workspace = true
+flac-codec = "1.3"
+sha1.workspace = true
+symphonia = { version = "0.6", default-features = false, features = ["flac"] }
+tempfile.workspace = true
+thiserror.workspace = true
+
+[dev-dependencies]
+copycraft-drive-sim.workspace = true
+proptest.workspace = true
+
+[lints]
+workspace = true

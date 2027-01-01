@@ -1,0 +1,122 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-page: var(--page);
+  --color-panel: var(--panel);
+  --color-text: var(--text);
+  --color-quiet: var(--quiet);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-on-accent: var(--on-accent);
+  --color-alert: var(--pink);
+  --color-cyan: var(--cyan);
+  --color-settled: var(--cell-settled);
+  /* Comes with Windows 10 and later. */
+  --font-sign: "Bahnschrift", "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif;
+}
+
+/* Neon has a meaning here: cyan reads, pink is in trouble, yellow is solved. */
+:root {
+  color-scheme: dark;
+  --page: light-dark(#e9ebf5, #07080f);
+  --panel: light-dark(#fbfbff, #0e1120);
+  --text: light-dark(#14152b, #e6ecff);
+  --quiet: light-dark(#4a5072, #a0abcd);
+  --line: light-dark(#b9c0da, #2c3354);
+  --accent: light-dark(#14152b, #f7f01f);
+  --on-accent: light-dark(#f7f01f, #0b0b05);
+  --cyan: light-dark(#00708a, #21e4ff);
+  --pink: light-dark(#c30063, #ff4a9f);
+
+  --cell-unread: light-dark(#a3abc9, #3d4778);
+  --cell-unread-other: light-dark(#8791b6, #5a67a8);
+  --cell-read: light-dark(#5fa9bb, #11708a);
+  --cell-compared: light-dark(#1e8aa3, #1492ae);
+  --cell-settled: light-dark(#7d6a00, #f7f01f);
+  --cell-confirmed: light-dark(#007a4d, #3dffa8);
+  --cell-repeated: light-dark(#00708a, #17bcd8);
+  --cell-uncertain: light-dark(#ad5200, #ffb02e);
+  --cell-missing: light-dark(#5b4a78, #a58bd6);
+  --cell-reread: light-dark(#d9509a, #b8327a);
+  --cell-suspect: light-dark(#c30063, #ff4a9f);
+}
+:root[data-look="light"] {
+  color-scheme: light;
+}
+
+body {
+  background: var(--page);
+  color: var(--text);
+  font-family: "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
+}
+
+:focus-visible {
+  outline: 2px solid var(--cyan);
+  outline-offset: 3px;
+}
+
+/* One corner is cut off, and border and focus ring follow it. */
+.cut {
+  border-radius: 0 0 var(--cut, 1.1rem) 0;
+  corner-shape: bevel;
+}
+
+.stage {
+  background:
+    repeating-linear-gradient(transparent 0 3px, light-dark(#0000000a, #ffffff06) 3px 4px),
+    radial-gradient(circle at 50% 42%, light-dark(#ffffff, #1a1440), transparent 68%);
+}
+
+.wordmark {
+  text-shadow:
+    -0.06em 0 var(--pink),
+    0.06em 0 var(--cyan);
+}
+:root[data-look="light"] .wordmark {
+  text-shadow: none;
+}
+
+/* The end of a rip flickers in once, like a sign that is switched on. */
+@keyframes ignite {
+  0%,
+  22%,
+  40% {
+    opacity: 0.15;
+    text-shadow: none;
+  }
+  12%,
+  30%,
+  55% {
+    opacity: 1;
+    text-shadow:
+      -0.12em 0 var(--pink),
+      0.12em 0 var(--cyan);
+  }
+  100% {
+    opacity: 1;
+    text-shadow: none;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ignite {
+    animation: ignite 0.7s steps(12, end);
+  }
+}
+
+progress {
+  appearance: none;
+  overflow: hidden;
+  background: var(--line);
+}
+progress::-webkit-progress-bar {
+  background: var(--line);
+}
+progress::-webkit-progress-value {
+  background: var(--cyan);
+}
+
+input[type="checkbox"] {
+  accent-color: var(--cyan);
+  inline-size: 1.05rem;
+  block-size: 1.05rem;
+}

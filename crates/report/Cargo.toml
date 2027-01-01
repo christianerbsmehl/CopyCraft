@@ -1,0 +1,18 @@
+[package]
+name = "copycraft-report"
+description = "Log, CUE sheets and playlists"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+publish = false
+
+[dependencies]
+copycraft-core.workspace = true
+copycraft-drive.workspace = true
+copycraft-rip.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+
+[lints]
+workspace = true

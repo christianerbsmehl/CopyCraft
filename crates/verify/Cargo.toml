@@ -1,0 +1,19 @@
+[package]
+name = "copycraft-verify"
+description = "CRC-32, AccurateRip and CTDB checks"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+publish = false
+
+[dependencies]
+copycraft-core.workspace = true
+copycraft-rip.workspace = true
+crc32fast.workspace = true
+
+[dev-dependencies]
+proptest.workspace = true
+
+[lints]
+workspace = true
