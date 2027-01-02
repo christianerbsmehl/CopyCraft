@@ -1,3 +1,4 @@
+import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 
 import type { CellState } from "../ipc";
@@ -20,6 +21,23 @@ const STEP_OF: Record<string, (typeof STEPS)[number]> = {
   finalize: "finish",
 };
 
+/** A drive that only has to start its motor is quicker than that. */
+const SLOW = 10_000;
+
+/** Whether the drive has kept us waiting for long. Windows can block it for minutes. */
+function useSlow(waiting: boolean) {
+  const [slow, setSlow] = useState(false);
+  useEffect(() => {
+    if (!waiting) return;
+    const timer = setTimeout(() => setSlow(true), SLOW);
+    return () => {
+      clearTimeout(timer);
+      setSlow(false);
+    };
+  }, [waiting]);
+  return slow;
+}
+
 /** The disc with what happens to it right now. */
 export function Stage() {
   const { t } = useTranslation();
@@ -31,6 +49,8 @@ export function Stage() {
   const step = STEP_OF[now] ?? "prepare";
   const reread = progress?.reread;
   const left = progress?.seconds_left ?? null;
+  const waiting = activity === "scanning" || activity === "loading";
+  const slow = useSlow(waiting);
   const label = running ? t("picture.running", { state, share }) : t("picture.idle");
 
   return (
@@ -41,9 +61,9 @@ export function Stage() {
       <div className="relative mx-auto w-full max-w-[28rem]">
         {real ? <TrueDisc label={label} /> : <Disc label={label} />}
         <div className="pointer-events-none absolute inset-0 grid place-content-center text-center font-sign">
-          {activity === "loading" && (
+          {waiting && (
             <p role="status" className="max-w-28 text-sm text-quiet">
-              {t("disc.loading")}
+              {t(activity === "scanning" ? "drive.scanning" : "disc.loading")}
             </p>
           )}
           {running && progress && (
@@ -61,6 +81,12 @@ export function Stage() {
           )}
         </div>
       </div>
+
+      {slow && (
+        <p role="status" className="text-sm">
+          {t("drive.slow")}
+        </p>
+      )}
 
       {disc && (
         <div className="flex items-start justify-between gap-4 text-xs text-quiet">

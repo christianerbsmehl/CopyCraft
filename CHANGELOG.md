@@ -6,6 +6,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/), the versions
 
 - Looks up names at MusicBrainz and covers at the Cover Art Archive for real discs, without a click. One switch in the app turns both off
 - Requests to all services now also carry the address of this repository as contact
+- Says that it is looking for drives, and what may be the matter if a drive does not answer for 10 seconds
+- The window closes at once while a drive is being asked, even if Windows blocks the drive. Only a rip is still ended tidily first
 
 ## [0.1.0]
 

@@ -83,6 +83,10 @@ Stand: 01.01.2027
   - Stand `5aaa88d` war rot, weil Oberflächentests auf langsamen Runnern in ihr Zeitlimit liefen. Die verkratzte Test-CD ist seitdem kürzer, und die Tests warten länger. Die 2 Sekunden für den Abbruch (R-U7) prüft nur noch der Lauf am eigenen Rechner, in der CI gelten 15.
   - Auf den GitHub-Rechnern laufen die Jobs als Administrator. WebView2 nimmt Startargumente dort nur aus einer Windows-Richtlinie an; die CI setzt sie vor den Oberflächentests.
 
+- **Blockiertes Laufwerk (02.01.2027):** Beim Suchen und Einlesen sagt die App, worauf sie wartet, und nach 10 Sekunden, woran es liegen kann. Das Fenster schließt dabei sofort; nur ein Rip wird vorher geordnet beendet.
+  - Anlass: Windows las nach dem Einlegen einer CD mit Datenspur neun Minuten lang mit Fehlern am Dateisystem. Zwei Starts von 0.1.0 in dieser Zeit hingen ohne Anzeige.
+  - Geprüft mit einer Pipe, die nie antwortet. Am echten Laufwerk nicht nachgestellt; welcher Aufruf dort feststeckte, ist offen.
+
 ## Wartet auf Entscheidung
 
 - **`AGENTS.md`, `CLAUDE.md`, `.gitattributes`:** fehlen noch. Das Anlegen wurde automatisch blockiert und braucht eine ausdrückliche Zustimmung.
