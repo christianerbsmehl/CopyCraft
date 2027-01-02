@@ -2,6 +2,11 @@
 
 The format follows [Keep a Changelog](https://keepachangelog.com/), the versions follow [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+- Looks up names at MusicBrainz and covers at the Cover Art Archive for real discs, without a click. One switch in the app turns both off
+- Requests to all services now also carry the address of this repository as contact
+
 ## [0.1.0]
 
 First public release, for Windows x64 and ARM64.

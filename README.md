@@ -19,10 +19,10 @@ CopyCraft reads audio CDs into FLAC or WAV files and tells you, for every single
 - **Measures your drive** instead of trusting what it claims: cache, accurate stream, C2, overread.
 - **Resumes** an interrupted rip, even after a crash or power cut.
 - **Verified files.** Every FLAC file is read back by an independent decoder before it gets its final name. A log (text and JSON) and a CUE sheet are written next to it.
-- **Names and tags.** Folders, file names and FLAC tags come from the album data that you enter, by a scheme you can change. Add a cover from a file.
+- **Names and tags.** Folders, file names and FLAC tags come from MusicBrainz or from what you enter, by a scheme you can change. The cover comes from the Cover Art Archive or from a file of yours.
 - **Shows the disc** and where it is damaged, while it reads.
 
-Not there yet: an installer, and online lookups at MusicBrainz, the Cover Art Archive and AccurateRip. See the [backlog](docs/backlog.md) (German).
+Not there yet: an installer, and checks against AccurateRip. See the [backlog](docs/backlog.md) (German).
 
 ## Install
 
@@ -50,7 +50,15 @@ No drive at hand? `--simulate scratched.toml` uses a simulated, scratched disc. 
 
 ## Privacy
 
-CopyCraft has no telemetry. For a real disc it asks CTDB and sends only the table of contents of the disc and the name and version of the program. This request is not encrypted, because the server has no valid certificate for its address. You can turn it off in the app or with `--no-ctdb`.
+CopyCraft has no telemetry. For a real disc it asks these services without a click. Each request also carries the name and version of the program and the address of this repository.
+
+| Service | What it gets | Turn it off |
+|---|---|---|
+| CTDB | Table of contents of the disc | In the app or with `--no-ctdb` |
+| MusicBrainz (app only, after 0.1.0) | Table of contents of the disc | "Look up names and cover online" in the app |
+| Cover Art Archive (app only, after 0.1.0) | Number of the chosen edition | The same switch |
+
+Requests to CTDB are not encrypted, because the server has no valid certificate for its address.
 
 ## Build it yourself
 
