@@ -17,6 +17,8 @@ pub enum Failure {
     Drive { error: DriveError },
     #[error("the drive did not answer several times in a row")]
     TooManyTimeouts,
+    #[error("the drive cannot read this disc")]
+    DiscUnreadable,
     #[error("another disc was inserted during the rip")]
     DiscChanged,
     #[error("temporary storage failed: {reason}")]

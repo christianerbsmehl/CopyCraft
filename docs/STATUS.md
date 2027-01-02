@@ -83,6 +83,13 @@ Stand: 01.01.2027
   - Stand `5aaa88d` war rot, weil Oberflächentests auf langsamen Runnern in ihr Zeitlimit liefen. Die verkratzte Test-CD ist seitdem kürzer, und die Tests warten länger. Die 2 Sekunden für den Abbruch (R-U7) prüft nur noch der Lauf am eigenen Rechner, in der CI gelten 15.
   - Auf den GitHub-Rechnern laufen die Jobs als Administrator. WebView2 nimmt Startargumente dort nur aus einer Windows-Richtlinie an; die CI setzt sie vor den Oberflächentests.
 
+- **Blockiertes Laufwerk (02.01.2027):** Beim Suchen und Einlesen sagt die App, worauf sie wartet, und nach 10 Sekunden, woran es liegen kann. Das Fenster schließt dabei sofort; nur ein Rip wird vorher geordnet beendet.
+  - Anlass: Windows las nach dem Einlegen einer CD mit Datenspur neun Minuten lang mit Fehlern am Dateisystem. Zwei Starts von 0.1.0 in dieser Zeit hingen ohne Anzeige.
+  - Geprüft mit einer Pipe, die nie antwortet. Am echten Laufwerk nicht nachgestellt; welcher Aufruf dort feststeckte, ist offen.
+- **Unlesbare CD (02.01.2027):** Scheitern alle Leseversuche an verteilten Stellen, endet der Rip mit einer Erklärung statt minutenlang je Track nach Pausen zu suchen. Dasselbe gilt für die Laufwerksmessung (Kernel-Spezifikation 6.3).
+  - Anlass: eine CD, bei der das echte Laufwerk jeden Lesebefehl nach 5 bis 6 s ablehnte. 0.1.0 suchte dort 43 Minuten nach Pausen.
+  - Geprüft am Simulator mit denselben Wartezeiten und am 02.01.2027 mit der echten CD (HL-DT-ST BH10LS38): Rip nach 48 s beendet, Laufwerksmessung nach 32 s. Eine andere CD las dasselbe Laufwerk danach ohne Lücken (Track 1, 45 s), die Ursache liegt also an der CD oder daran, wie das Laufwerk mit ihr zurechtkommt.
+
 ## Wartet auf Entscheidung
 
 - **`AGENTS.md`, `CLAUDE.md`, `.gitattributes`:** fehlen noch. Das Anlegen wurde automatisch blockiert und braucht eine ausdrückliche Zustimmung.

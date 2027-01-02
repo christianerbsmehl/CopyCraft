@@ -336,6 +336,17 @@ fn mistakes_are_exit_3_and_leave_nothing_behind() {
 }
 
 #[test]
+fn a_disc_the_drive_cannot_read_is_exit_4_and_says_so() {
+    let fault = "[[faults]]\nfrom = -150\nto = 5000\nkind = \"unreadable\"\n";
+    let desk = Desk::new(&format!("{DISC}\n{fault}"));
+    let done = desk.run(RIP);
+    assert_eq!(done.exit, Exit::Drive, "{}{}", done.out, done.err);
+    let said = "Failed: the drive cannot read this disc";
+    assert!(done.out.contains(said), "{}", done.out);
+    assert!(desk.tracks().is_empty());
+}
+
+#[test]
 fn a_failing_drive_is_exit_4() {
     let gone = format!("{DISC}\n[[events]]\nafter_commands = 60\nkind = \"disconnected\"\n");
     let desk = Desk::new(&gone);

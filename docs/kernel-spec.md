@@ -217,6 +217,7 @@ stateDiagram-v2
 
 - **Fehler im Block:** halbieren, bis der unlesbare Sektor allein steht. Die übrigen bleiben gültig.
 - **Unlesbar:** 3 Versuche je Tempostufe. Danach „fehlend“ und in die Warteschlange für Escalate.
+- **CD gar nicht lesbar:** Wurde noch kein Sektor gelesen und schlägt ein Lesebefehl fehl, fragt der Kernel einzelne Sektoren an bis zu 16 verteilten Stellen aller Audiotracks, ab der zweiten mit dem langsamsten Tempo. Ist einer lesbar, geht es normal weiter und die Frage stellt sich nie wieder. Sonst endet der Rip: nach 16 Stellen, oder sobald 20 s um und 5 Stellen versucht sind **(S)**. Die Laufwerksmessung (4) prüft vorab 5 Stellen und endet ebenso. Zeitüberschreitungen lösen die Suche nicht aus, für sie gilt die nächste Regel.
 - **Zeitlimit je Befehl:** 15 s **(S)**, beim ersten Zugriff 60 s. Nach 2 Zeitüberschreitungen hintereinander Bereitschaft prüfen; nach 4 endet der Rip geordnet mit Teilergebnis.
 - **Tempo**: Höchsttempo, dann 16×, 8×, 4×, je nach Laufwerk. Wechsel nach 6 Durchgängen eines Fensters ohne Fortschritt **(S)**. Nach dem Fenster gilt wieder das Höchsttempo. Jeder Wechsel steht mit Sektor im Log.
 - **Fertigstellen von Hand** (D51): beendet das Nachlesen sofort, wie eine abgelaufene Zeitgrenze. FastPass und SecondPass laufen zu Ende, Prüfung und Reparatur folgen noch.

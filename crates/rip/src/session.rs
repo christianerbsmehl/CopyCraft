@@ -126,6 +126,10 @@ pub(crate) struct Session<'a> {
     toc: Option<Toc>,
     pub anchors: Vec<Anchor>,
     timeouts_in_a_row: u32,
+    /// Where to look for anything readable. Empty once something was read or the search is over.
+    untested: Vec<Lba>,
+    /// For places that do not read at full speed.
+    slowest: Speed,
 }
 
 impl<'a> Session<'a> {
@@ -158,7 +162,16 @@ impl<'a> Session<'a> {
             toc: None,
             anchors: Vec::new(),
             timeouts_in_a_row: 0,
+            untested: Vec::new(),
+            slowest: Speed::MAX,
         }
+    }
+
+    /// Nothing was read from this disc yet. If the first reading fails, these places decide whether
+    /// the drive can read the disc at all.
+    pub fn doubt_disc(&mut self, places: Vec<Lba>, slowest: Speed) {
+        self.untested = places;
+        self.slowest = slowest;
     }
 
     pub fn emit(&mut self, event: Event) {
@@ -276,6 +289,7 @@ impl<'a> Session<'a> {
             match answer {
                 Ok(result) => {
                     self.timeouts_in_a_row = 0;
+                    self.untested.clear();
                     self.keep_anchor(lba, &result);
                     if delivery.too_fast {
                         self.strike();
@@ -298,6 +312,7 @@ impl<'a> Session<'a> {
                     | DriveError::Other { .. },
                 ) => {
                     self.timeouts_in_a_row = 0;
+                    self.find_anything_readable()?;
                     return Err(ReadFailure::Unreadable);
                 }
                 Err(DriveError::Timeout) => {
@@ -312,6 +327,42 @@ impl<'a> Session<'a> {
                 }
             }
         }
+    }
+
+    /// A disc that the drive cannot read at all would keep every later step busy for a long time
+    /// (kernel-spec 6.3). One good sector is enough to go on, and then nobody asks again.
+    fn find_anything_readable(&mut self) -> Result<(), Stop> {
+        let places = std::mem::take(&mut self.untested);
+        if places.is_empty() {
+            return Ok(());
+        }
+        let start = self.clock.now();
+        let limit = Duration::from_millis(self.params.unreadable_ms);
+        let mut found = false;
+        for (tried, &place) in places.iter().enumerate() {
+            let enough = tried >= self.params.unreadable_min_places as usize;
+            if enough && self.clock.now().saturating_sub(start) >= limit {
+                break;
+            }
+            if tried == 1 && self.slowest != Speed::MAX {
+                self.set_speed(self.slowest, place)?;
+            }
+            match self.read_with(place, 1, Want::default()) {
+                Ok(_) => {
+                    found = true;
+                    break;
+                }
+                Err(ReadFailure::Unreadable) => {}
+                Err(ReadFailure::Stop(stop)) => return Err(stop),
+            }
+        }
+        if !found {
+            return Err(Stop::Failed(Failure::DiscUnreadable));
+        }
+        if self.slowest != Speed::MAX {
+            self.set_speed(Speed::MAX, places[0])?;
+        }
+        Ok(())
     }
 
     /// How often data came faster than the disc turns, although the cache should have been empty.

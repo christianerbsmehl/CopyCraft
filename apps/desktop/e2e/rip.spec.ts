@@ -37,6 +37,20 @@ seed = 5
 sectors = 200000
 `;
 
+test.describe("a disc that cannot be read", () => {
+  test.use({ disc: `${SHORT}[[faults]]\nfrom = -150\nto = 2000\nkind = "unreadable"\n` });
+
+  test("it is given up with an explanation", async ({ app: { page, folder } }) => {
+    await page.getByLabel("Folder").fill(join(folder, "music"));
+    await page.getByRole("button", { name: "Read tracks" }).click();
+    await expect(page.getByRole("heading", { name: "The rip failed" })).toBeVisible();
+    await expect(page.getByText(/The drive cannot read this disc\. Cleaning it/)).toBeVisible();
+    await page.getByRole("button", { name: "Back to the disc" }).click();
+    await expect(page.getByRole("button", { name: "Read tracks" })).toBeEnabled();
+    await expect(page.getByText(/interrupted rip/)).toHaveCount(0);
+  });
+});
+
 test.describe("a short disc", () => {
   test.use({ disc: SHORT });
 

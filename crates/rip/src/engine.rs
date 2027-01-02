@@ -375,7 +375,33 @@ impl Engine<'_> {
         self.session.set_speed(Speed::MAX, Lba(first))?;
         let fastest = self.session.speed;
         self.session.freshness.max_speed = (fastest != Speed::MAX).then_some(fastest);
+        let readings = self.readings.as_ref();
+        if !readings.is_some_and(|r| r.sectors().any(|lba| r.has_data(lba))) {
+            let slowest = self.speed_steps().last().copied().unwrap_or(Speed::MAX);
+            self.session.doubt_disc(self.spread_places(), slowest);
+        }
         Ok(())
+    }
+
+    /// Places all over the audio of the disc, chosen or not. However few are used, they lie far
+    /// apart.
+    fn spread_places(&self) -> Vec<Lba> {
+        let total: i64 = self.areas.iter().map(|(s, _)| s.len() as i64).sum();
+        let place = |number: u32| {
+            // 1/2, 1/4, 3/4, 1/8, 5/8 and so on.
+            let share = i64::from((number + 1).reverse_bits());
+            let mut at = ((total * share) >> 32) as i32;
+            for (sectors, _) in &self.areas {
+                let length = sectors.len() as i32;
+                if at < length {
+                    return Some(Lba(sectors.start + at));
+                }
+                at -= length;
+            }
+            None
+        };
+        let most = self.job.params.unreadable_max_places;
+        (0..most).filter_map(place).collect()
     }
 
     /// Puts everything where it was before the interruption.

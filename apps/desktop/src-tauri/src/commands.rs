@@ -35,6 +35,8 @@ pub struct Jobs {
 #[derive(Default)]
 struct Now {
     job: Option<CancelToken>,
+    /// The job has files to put in order before the program may end.
+    tidy: bool,
     /// The window goes as soon as the job is done.
     closing: bool,
     /// The disc the window shows.
@@ -84,13 +86,14 @@ impl Jobs {
         cover.ok_or_else(|| Problem::new(ProblemCode::Internal, "no such picture"))
     }
 
-    fn begin(&self) -> Result<CancelToken, Problem> {
+    fn begin(&self, tidy: bool) -> Result<CancelToken, Problem> {
         let mut now = self.now();
         if now.job.is_some() {
             return Err(Problem::new(ProblemCode::Busy, "another job is running"));
         }
         let cancel = CancelToken::default();
         now.job = Some(cancel.clone());
+        now.tidy = tidy;
         Ok(cancel)
     }
 
@@ -106,21 +109,24 @@ impl Jobs {
         }
     }
 
-    /// Whether the window has to wait for a job, which is cancelled.
+    /// Whether the window has to wait for a job, which is cancelled. Questions to a drive have
+    /// nothing to lose, and Windows can block a drive for minutes.
     pub fn close(&self) -> bool {
         self.cancel();
         let mut now = self.now();
-        now.closing = now.job.is_some();
+        now.closing = now.job.is_some() && now.tidy;
         now.closing
     }
 }
 
-/// Runs a job away from the window and lets nobody else in meanwhile.
+/// Runs a job away from the window and lets nobody else in meanwhile. The window waits for a
+/// `tidy` one before it closes.
 async fn run<T: Send + 'static>(
     app: AppHandle,
+    tidy: bool,
     job: impl FnOnce(&CancelToken) -> Result<T, Problem> + Send + 'static,
 ) -> Result<T, Problem> {
-    let cancel = app.state::<Jobs>().begin()?;
+    let cancel = app.state::<Jobs>().begin(tidy)?;
     let done = spawn_blocking(move || job(&cancel)).await;
     let closing = {
         let jobs = app.state::<Jobs>();
@@ -143,13 +149,13 @@ pub fn start_source(jobs: State<'_, Jobs>) -> Option<Source> {
 
 #[tauri::command]
 pub async fn drives(app: AppHandle) -> Result<Vec<DriveView>, Problem> {
-    run(app, |_| Ok(work::drives(&Computer))).await
+    run(app, false, |_| Ok(work::drives(&Computer))).await
 }
 
 #[tauri::command]
 pub async fn disc(app: AppHandle, source: Source) -> Result<DiscView, Problem> {
     let jobs = app.clone();
-    run(app, move |_| {
+    run(app, false, move |_| {
         {
             let jobs = jobs.state::<Jobs>();
             let mut now = jobs.now();
@@ -284,7 +290,7 @@ pub async fn rip(
     news: Channel<RipNews>,
 ) -> Result<RipResult, Problem> {
     let jobs = app.clone();
-    run(app, move |cancel| {
+    run(app, true, move |cancel| {
         jobs.state::<Jobs>().now().spots = None;
         let library = copycraft_library::default_path();
         // A window that is gone needs no news.
@@ -326,5 +332,16 @@ mod tests {
         let jobs = Jobs::new(None);
         assert!(jobs.names(false).is_none());
         assert!(jobs.names.get().is_none());
+    }
+
+    #[test]
+    fn only_a_rip_keeps_the_window_open() {
+        for tidy in [false, true] {
+            let jobs = Jobs::new(None);
+            assert!(!jobs.close());
+            let cancel = jobs.begin(tidy).unwrap();
+            assert_eq!(jobs.close(), tidy);
+            assert!(cancel.is_cancelled());
+        }
     }
 }
