@@ -104,4 +104,4 @@ Stand: 01.01.2027
 - **CTDB:** an zwei CDs geprüft, eine davon mit Datentrack. Offen sind CDs, deren erster Track nicht bei Sektor 0 beginnt, und eine Reparatur mit 8 statt 16 Prüfworten.
 - **AccurateRip:** Kennungen bei Enhanced CDs und die Zählung in Sektor 450 sind ungeprüft (CC-055).
 - FLAC-Encoder: an echter Musik bisher nur die Größe einer CD gemessen (54,5 %), das Tempo nur an künstlichen Klängen.
-- Kennung für alle Dienste, auch CTDB, ist `CopyCraft/0.1.0 ( https://github.com/christianerbsmehl/CopyCraft )`.
+- Kennung für alle Dienste, auch CTDB, ist `CopyCraft/0.1.1 ( https://github.com/christianerbsmehl/CopyCraft )`.
