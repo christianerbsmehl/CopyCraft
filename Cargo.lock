@@ -400,7 +400,7 @@ dependencies = [
 
 [[package]]
 name = "copycraft-app"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "base64 0.23.1",
  "copycraft-core",
@@ -424,7 +424,7 @@ dependencies = [
 
 [[package]]
 name = "copycraft-cli"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "copycraft-core",
  "copycraft-drive",
@@ -444,7 +444,7 @@ dependencies = [
 
 [[package]]
 name = "copycraft-core"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "proptest",
  "serde",
@@ -454,7 +454,7 @@ dependencies = [
 
 [[package]]
 name = "copycraft-drive"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "copycraft-core",
  "proptest",
@@ -464,7 +464,7 @@ dependencies = [
 
 [[package]]
 name = "copycraft-drive-sim"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "copycraft-core",
  "copycraft-drive",
@@ -476,7 +476,7 @@ dependencies = [
 
 [[package]]
 name = "copycraft-encode"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "copycraft-core",
  "copycraft-drive-sim",
@@ -491,7 +491,7 @@ dependencies = [
 
 [[package]]
 name = "copycraft-library"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "copycraft-core",
  "copycraft-drive",
@@ -507,7 +507,7 @@ dependencies = [
 
 [[package]]
 name = "copycraft-metadata"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "copycraft-core",
  "proptest",
@@ -518,7 +518,7 @@ dependencies = [
 
 [[package]]
 name = "copycraft-net"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "reqwest",
  "sha1",
@@ -528,7 +528,7 @@ dependencies = [
 
 [[package]]
 name = "copycraft-report"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "copycraft-core",
  "copycraft-drive",
@@ -539,7 +539,7 @@ dependencies = [
 
 [[package]]
 name = "copycraft-rip"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "copycraft-core",
  "copycraft-drive",
@@ -554,7 +554,7 @@ dependencies = [
 
 [[package]]
 name = "copycraft-scsi-win"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "copycraft-core",
  "copycraft-drive",
@@ -563,7 +563,7 @@ dependencies = [
 
 [[package]]
 name = "copycraft-session"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "copycraft-core",
  "copycraft-drive",
@@ -583,7 +583,7 @@ dependencies = [
 
 [[package]]
 name = "copycraft-verify"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "copycraft-core",
  "copycraft-rip",
