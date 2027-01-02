@@ -34,7 +34,7 @@ You need Windows 10 or 11. The app uses the [WebView2 runtime](https://developer
 The programs are not signed yet, so Windows SmartScreen may warn you. `SHA256SUMS.txt` lists the checksums, and the [GitHub CLI](https://cli.github.com/) shows that a file was really built here:
 
 ```
-gh attestation verify CopyCraft-0.1.0-windows-x64.zip --repo christianerbsmehl/CopyCraft
+gh attestation verify CopyCraft-0.1.1-windows-x64.zip --repo christianerbsmehl/CopyCraft
 ```
 
 ## Command line
@@ -55,8 +55,8 @@ CopyCraft has no telemetry. For a real disc it asks these services without a cli
 | Service | What it gets | Turn it off |
 |---|---|---|
 | CTDB | Table of contents of the disc | In the app or with `--no-ctdb` |
-| MusicBrainz (app only, after 0.1.0) | Table of contents of the disc | "Look up names and cover online" in the app |
-| Cover Art Archive (app only, after 0.1.0) | Number of the chosen edition | The same switch |
+| MusicBrainz (app only, since 0.1.1) | Table of contents of the disc | "Look up names and cover online" in the app |
+| Cover Art Archive (app only, since 0.1.1) | Number of the chosen edition | The same switch |
 
 Requests to CTDB are not encrypted, because the server has no valid certificate for its address.
 
