@@ -6,15 +6,15 @@ import { useStore } from "./store";
 /** Editions of the album in the drive. Which one it is, only the owner can tell for sure (R-M3). */
 export function Names() {
   const { t } = useTranslation();
-  const { activity, disc, names, release, known, result, name } = useStore();
-  if (!disc || !names || names.kind === "off") return null;
+  const { activity, source, names, release, known, lookup, result, name, setLookup } = useStore();
+  const simulated = source?.kind === "simulated";
   if (activity === "ripping" || activity === "cancelling" || result) return null;
-  const found = names.kind === "found" ? names.releases : [];
+  const found = names?.kind === "found" ? names.releases : [];
   return (
     <section aria-label={t("names.title")} className="cut border border-line bg-panel p-4">
       <h2 className="mb-2 font-sign text-lg font-semibold">{t("names.title")}</h2>
       <div role="status" className="text-sm">
-        {names.kind === "failed" && (
+        {names?.kind === "failed" && (
           <>
             <p>{t("names.failed")}</p>
             <p className="text-xs break-words text-quiet" lang="en">
@@ -22,7 +22,7 @@ export function Names() {
             </p>
           </>
         )}
-        {names.kind === "found" &&
+        {names?.kind === "found" &&
           (found.length === 0 ? (
             <p>{t("names.unknown")}</p>
           ) : (
@@ -59,6 +59,20 @@ export function Names() {
           </label>
         </fieldset>
       )}
+      <label className="mt-2 flex items-center gap-2">
+        <input
+          type="checkbox"
+          className="size-4 accent-cyan"
+          checked={lookup && !simulated}
+          disabled={simulated}
+          aria-describedby="lookup-hint"
+          onChange={(event) => setLookup(event.target.checked)}
+        />
+        {t("names.lookup")}
+      </label>
+      <p id="lookup-hint" className="mt-1 text-xs text-quiet">
+        {t(simulated ? "options.ctdb_simulated" : "names.lookup_hint")}
+      </p>
     </section>
   );
 }

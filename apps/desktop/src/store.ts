@@ -64,6 +64,8 @@ interface Store {
   drives: DriveView[] | null;
   source: Source | null;
   disc: DiscView | null;
+  /** Ask MusicBrainz and the Cover Art Archive about real discs. */
+  lookup: boolean;
   /** `null`: not asked yet. */
   names: NamesView | null;
   /** The chosen edition. `null`: what the owner typed. */
@@ -135,6 +137,8 @@ interface Store {
   editTracks: (numbers: number[], change: Partial<AlbumTrackView>) => void;
   /** Asks what the disc is called. Nobody has to wait for it. */
   lookForNames: () => Promise<void>;
+  askNames: () => Promise<void>;
+  setLookup: (lookup: boolean) => void;
   lookForCover: () => Promise<void>;
   /** The owner's picture. */
   takeCover: (file: Blob) => Promise<void>;
@@ -284,6 +288,7 @@ export const useStore = create<Store>()((set, get) => ({
   unfinished: null,
   format: "flac",
   effort: "thorough",
+  lookup: localStorage.getItem("lookup") !== "off",
   ctdb: localStorage.getItem("ctdb") !== "off",
   repairOrder: localStorage.getItem("repair") === "last" ? "last" : "first",
   look: saved,
@@ -382,13 +387,21 @@ export const useStore = create<Store>()((set, get) => ({
     const earlier = await findAlbum(source);
     if (get().disc !== disc) return;
     if (earlier && get().album === blank) set({ album: fit(disc, earlier), known: true });
-    const names = await findNames(source);
+    await get().askNames();
+  },
+
+  askNames: async () => {
+    const { source, disc, lookup } = get();
+    if (!source || !disc) return;
+    const names = await findNames(source, lookup);
     // There may be another disc by now.
     if (get().disc !== disc) return;
     // Only one edition of exactly this disc: nothing to decide.
     const only = names.kind === "found" && names.exact && names.releases.length === 1;
     set({ names });
-    if (only && get().album === blank) {
+    const blank = get().album;
+    const untouched = JSON.stringify(blank) === JSON.stringify(fit(disc));
+    if (only && untouched) {
       const { id, album } = names.releases[0]!;
       get().drafts.set(null, blank);
       set({ release: id, album: fit(disc, album) });
@@ -396,11 +409,11 @@ export const useStore = create<Store>()((set, get) => ({
   },
 
   lookForCover: async () => {
-    const { source, disc, album, cover } = get();
+    const { source, disc, album, cover, lookup } = get();
     if (!source || !disc || cover?.own) return;
     const release = album.release_id;
     set({ cover: null });
-    const found = await findCover(source, release).catch((error: unknown) => ({
+    const found = await findCover(source, release, lookup).catch((error: unknown) => ({
       own: false,
       picture: null,
       problem: toProblem(error).detail,
@@ -444,6 +457,16 @@ export const useStore = create<Store>()((set, get) => ({
   },
 
   drop: (dropping) => set({ dropping }),
+
+  setLookup: (lookup) => {
+    localStorage.setItem("lookup", lookup ? "on" : "off");
+    set({ lookup });
+    // What was found stays. Only what nobody asked for yet is made up for.
+    if (!lookup) return;
+    const { names, cover } = get();
+    if (names?.kind === "off") void get().askNames();
+    if (!cover?.picture) void get().lookForCover();
+  },
 
   set: (options) => {
     if (options.ctdb !== undefined) localStorage.setItem("ctdb", options.ctdb ? "on" : "off");

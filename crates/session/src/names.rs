@@ -10,7 +10,7 @@ use copycraft_core::{musicbrainz_id, Toc};
 use copycraft_library::{Library, LibraryError};
 use copycraft_metadata as metadata;
 use copycraft_metadata::{Album, Suggestions};
-use copycraft_net::{Client, Http, NetError, RealTimer, Service, CONTACT};
+use copycraft_net::{Client, Http, NetError, RealTimer, Service};
 use thiserror::Error;
 
 const MUSICBRAINZ: Service = Service {
@@ -40,10 +40,9 @@ impl Names {
         Self(client)
     }
 
-    /// Over the real network, with the answers beside the library. `None`: there is no connection,
-    /// or the program has no contact yet, which MusicBrainz asks for.
+    /// Over the real network, with the answers beside the library. `None`: the network cannot be
+    /// used at all.
     pub fn online(library: Option<&Path>) -> Option<Self> {
-        CONTACT?;
         let http = Http::new().ok()?;
         let cache = library.and_then(Path::parent).map(|f| f.join("answers"));
         let client = Client::new(Box::new(http), Box::new(RealTimer::default()), cache);
