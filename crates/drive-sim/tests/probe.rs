@@ -49,6 +49,18 @@ fn a_good_drive() {
 }
 
 #[test]
+fn a_disc_that_cannot_be_read_measures_nothing() {
+    let fault = "[[faults]]\nkind = \"unreadable\"\nfrom = -150\nto = 50000\n";
+    let text = format!("seed = 1\n[disc]\n[[disc.tracks]]\nsectors = 45000\n{fault}");
+    let sim = SimDrive::new(SimSpec::from_toml(&text).unwrap()).unwrap();
+    let params = RipParams::default();
+    let mut drive = MmcDrive::new(sim.clone(), Timeouts::from(&params));
+    let error = probe(&mut drive, &params, 1, &|| false).unwrap_err();
+    assert!(matches!(error, ProbeError::DiscUnreadable), "{error}");
+    assert!(sim.commands() < 30, "{}", sim.commands());
+}
+
+#[test]
 fn a_poor_drive() {
     let drive = "overread_out = \"silence\"\nread_commands = [\"read_cd_msf\"]\n[drive.c2]\nsupported = false\n[drive.jitter]\nmax = 40\nrate = 0.3\n[drive.claims]\naccurate_stream = true\nc2 = true\n";
     every_run(drive, |profile| {

@@ -318,6 +318,63 @@ fn four_time_limits_in_a_row_end_the_rip() {
     assert!(!many.sim.is_locked());
 }
 
+/// Two tracks of four minutes each, with the pauses to look for.
+fn long_disc(faults: &str) -> Bench {
+    let mut bench = Bench::new(&format!(
+        "seed = 4\n[disc]\n[[disc.tracks]]\nsectors = 18000\n[[disc.tracks]]\npregap = 150\nsectors = 17850\n{faults}"
+    ));
+    bench.job.mode = Mode::FastOnly;
+    bench.job.structure = true;
+    bench
+}
+
+fn unreadable(from: i32, to: i32, more: &str) -> String {
+    format!("[[faults]]\nkind = \"unreadable\"\nfrom = {from}\nto = {to}\n{more}\n")
+}
+
+#[test]
+fn a_disc_that_cannot_be_read_at_all_is_given_up_soon() {
+    for (delay_ms, structure) in [(6000, true), (6000, false), (100, true)] {
+        let faults = unreadable(-150, 40_000, &format!("delay_ms = {delay_ms}"));
+        let mut bench = long_disc(&faults);
+        bench.job.structure = structure;
+        let run = bench.run(&mut NoVerifier);
+        let report = &run.outcome.report;
+        assert_eq!(report.status, RipStatus::Failed(Failure::DiscUnreadable));
+        assert!(report.duration_ms < 50_000, "{}", report.duration_ms);
+        assert_eq!(report.readings, 0);
+        let warned = |e: &TimedEvent| matches!(e.event, Event::Warning { .. });
+        assert!(!run.events.0.iter().any(warned));
+        assert!(!run.sim.is_locked());
+    }
+}
+
+#[test]
+fn a_disc_that_reads_somewhere_is_not_given_up() {
+    // Only the last quarter reads.
+    let run = long_disc(&unreadable(-150, 27_000, "delay_ms = 1")).run(&mut NoVerifier);
+    assert_eq!(run.outcome.report.status, RipStatus::Completed);
+    assert_eq!(
+        run.with(Confidence::Missing),
+        (0..27_000).collect::<Vec<_>>()
+    );
+
+    // The chosen track is lost, but the drive can read the disc.
+    let mut bench = long_disc(&unreadable(-150, 18_000, "delay_ms = 1"));
+    bench.job.tracks = Some(vec![1]);
+    let run = bench.run(&mut NoVerifier);
+    assert_eq!(run.outcome.report.status, RipStatus::Completed);
+
+    // It reads only slowly.
+    let mut bench = Bench::new(&format!(
+        "{TWO_TRACKS}{}",
+        unreadable(-150, 1500, "above_speed = 8\ndelay_ms = 1")
+    ));
+    bench.job.structure = true;
+    let run = bench.run(&mut NoVerifier);
+    assert_eq!(run.outcome.report.status, RipStatus::Completed);
+}
+
 #[test]
 fn a_drive_that_wakes_up_slowly_is_waited_for() {
     let text = format!(

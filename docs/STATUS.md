@@ -86,6 +86,9 @@ Stand: 01.01.2027
 - **Blockiertes Laufwerk (02.01.2027):** Beim Suchen und Einlesen sagt die App, worauf sie wartet, und nach 10 Sekunden, woran es liegen kann. Das Fenster schließt dabei sofort; nur ein Rip wird vorher geordnet beendet.
   - Anlass: Windows las nach dem Einlegen einer CD mit Datenspur neun Minuten lang mit Fehlern am Dateisystem. Zwei Starts von 0.1.0 in dieser Zeit hingen ohne Anzeige.
   - Geprüft mit einer Pipe, die nie antwortet. Am echten Laufwerk nicht nachgestellt; welcher Aufruf dort feststeckte, ist offen.
+- **Unlesbare CD (02.01.2027):** Scheitern alle Leseversuche an verteilten Stellen, endet der Rip mit einer Erklärung statt minutenlang je Track nach Pausen zu suchen. Dasselbe gilt für die Laufwerksmessung (Kernel-Spezifikation 6.3).
+  - Anlass: eine CD, bei der das echte Laufwerk jeden Lesebefehl nach 5 bis 6 s ablehnte. 0.1.0 suchte dort 43 Minuten nach Pausen.
+  - Geprüft am Simulator mit denselben Wartezeiten. Mit der echten CD noch nicht wiederholt.
 
 ## Wartet auf Entscheidung
 

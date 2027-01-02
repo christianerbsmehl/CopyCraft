@@ -157,7 +157,11 @@ function ResultPanel() {
     >
       {result && (
         <div className="flex flex-col gap-2 break-words">
-          {result.failure && <p lang="en">{result.failure}</p>}
+          {result.unreadable ? (
+            <p>{t("ending.unreadable")}</p>
+          ) : (
+            result.failure && <p lang="en">{result.failure}</p>
+          )}
           {result.unfinished && <p>{t("unfinished.kept")}</p>}
           {result.log && <p className="text-sm">{t("ending.log", { path: result.log })}</p>}
           {result.log_problem && <p>{t("ending.no_log", { reason: result.log_problem })}</p>}

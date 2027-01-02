@@ -66,6 +66,12 @@ pub struct RipParams {
     pub timeouts_before_ready_check: u32,
     pub timeouts_before_abort: u32,
     pub ready_wait_ms: u64,
+    /// As long as nothing could be read at all, the first failure asks for so many places all over
+    /// the disc at most, and at least for `unreadable_min_places`.
+    pub unreadable_max_places: u32,
+    pub unreadable_min_places: u32,
+    /// After this time the smaller number is enough.
+    pub unreadable_ms: u64,
     pub slower_after_passes: u32,
     pub speed_steps: Vec<u16>,
 
@@ -123,6 +129,9 @@ impl Default for RipParams {
             timeouts_before_ready_check: 2,
             timeouts_before_abort: 4,
             ready_wait_ms: 60_000,
+            unreadable_max_places: 16,
+            unreadable_min_places: 5,
+            unreadable_ms: 20_000,
             slower_after_passes: 6,
             speed_steps: vec![16, 8, 4],
             weight_clean: 10,

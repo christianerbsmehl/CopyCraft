@@ -28,6 +28,8 @@ pub enum ProbeError {
     DiscTooShort,
     #[error("the drive cannot read audio with any known command")]
     NoReadCommand,
+    #[error("the drive cannot read this disc")]
+    DiscUnreadable,
     #[error("the measurement was cancelled")]
     Cancelled,
     #[error("{0}")]
@@ -76,6 +78,9 @@ fn measure(
         cancelled,
     };
     let read_command = probe.read_command()?;
+    if !probe.reads_anything()? {
+        return Err(ProbeError::DiscUnreadable);
+    }
     let speeds = probe.speeds()?;
     if let Some(&fastest) = speeds.last() {
         probe.fastest = fastest;
@@ -147,6 +152,19 @@ impl Probe<'_> {
             Err(DriveError::Unsupported) => Err(ProbeError::NoReadCommand),
             other => Ok(other?),
         }
+    }
+
+    /// Without a single good sector every test would take very long and find nothing but nonsense.
+    fn reads_anything(&mut self) -> Result<bool, DriveError> {
+        let length = self.audio.len() as i32;
+        let places = self.params.unreadable_min_places as i32;
+        for n in 1..=places {
+            let lba = Lba(self.audio.start + length / (places + 1) * n);
+            if tolerate(self.read(lba, 1, Want::default()))?.is_some() {
+                return Ok(true);
+            }
+        }
+        Ok(false)
     }
 
     /// Asks for every speed and notes what the drive then reports. Ends at full speed.

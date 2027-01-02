@@ -5,11 +5,12 @@ use std::{collections::BTreeMap, path::PathBuf};
 
 use base64::{prelude::BASE64_STANDARD, Engine};
 use copycraft_core::{Toc, TrackKind};
+use copycraft_drive::ProbeError;
 use copycraft_encode::{Cover, CoverError};
 use copycraft_metadata::{
     placeholders, Album, AlbumTrack, Artist, Naming, Release, SchemeError, Suggestions,
 };
-use copycraft_rip::{Note, Reason, RipStatus, State, TrackStatus, TrackVerdict, Warning};
+use copycraft_rip::{Failure, Note, Reason, RipStatus, State, TrackStatus, TrackVerdict, Warning};
 use copycraft_session::{Finished, Found, SessionError};
 use serde::{Deserialize, Serialize};
 #[cfg(test)]
@@ -79,6 +80,7 @@ impl From<SessionError> for Problem {
     fn from(error: SessionError) -> Self {
         let code = match &error {
             SessionError::Cancelled => ProblemCode::Cancelled,
+            SessionError::Probe(ProbeError::DiscUnreadable) => ProblemCode::NoDisc,
             SessionError::Drive(_) | SessionError::Probe(_) => ProblemCode::Drive,
             SessionError::Output(_) => ProblemCode::Output,
             SessionError::NoSuchTrack(_)
@@ -372,6 +374,8 @@ pub struct RipResult {
     pub ending: Ending,
     /// Why the rip failed.
     pub failure: Option<String>,
+    /// It failed because not a single place on the disc could be read.
+    pub unreadable: bool,
     pub tracks: Vec<TrackResult>,
     /// Where the log is.
     pub log: Option<PathBuf>,
@@ -473,6 +477,7 @@ impl RipResult {
                 RipStatus::Failed(failure) => Some(failure.to_string()),
                 _ => None,
             },
+            unreadable: report.status == RipStatus::Failed(Failure::DiscUnreadable),
             tracks: tracks.collect(),
             log: texts.iter().find(is_log).cloned(),
             log_problem: finished.texts.as_ref().err().cloned(),

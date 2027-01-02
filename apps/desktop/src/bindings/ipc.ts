@@ -234,7 +234,11 @@ export type RipResult = { ending: Ending,
 /**
  * Why the rip failed.
  */
-failure: string | null, tracks: Array<TrackResult>, 
+failure: string | null, 
+/**
+ * It failed because not a single place on the disc could be read.
+ */
+unreadable: boolean, tracks: Array<TrackResult>, 
 /**
  * Where the log is.
  */
