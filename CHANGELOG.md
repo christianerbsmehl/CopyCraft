@@ -11,7 +11,7 @@ Names and covers now come by themselves.
 
 Known limits:
 
-- The lookups have only been tested with made-up answers so far. Please [report](https://github.com/christianerbsmehl/CopyCraft/issues) discs that are not found or come with wrong names
+- The lookups have been tried with few real discs so far. Please [report](https://github.com/christianerbsmehl/CopyCraft/issues) discs that are not found or come with wrong names
 - No checks against AccurateRip yet
 - WAV files get no tags
 - The programs are not signed, and there is no installer
