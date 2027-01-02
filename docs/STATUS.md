@@ -88,7 +88,7 @@ Stand: 01.01.2027
   - Geprüft mit einer Pipe, die nie antwortet. Am echten Laufwerk nicht nachgestellt; welcher Aufruf dort feststeckte, ist offen.
 - **Unlesbare CD (02.01.2027):** Scheitern alle Leseversuche an verteilten Stellen, endet der Rip mit einer Erklärung statt minutenlang je Track nach Pausen zu suchen. Dasselbe gilt für die Laufwerksmessung (Kernel-Spezifikation 6.3).
   - Anlass: eine CD, bei der das echte Laufwerk jeden Lesebefehl nach 5 bis 6 s ablehnte. 0.1.0 suchte dort 43 Minuten nach Pausen.
-  - Geprüft am Simulator mit denselben Wartezeiten und am 02.01.2027 mit der echten CD (HL-DT-ST BH10LS38): Rip nach 48 s beendet, Laufwerksmessung nach 32 s. Ob die CD oder das Laufwerk schuld ist, ist offen.
+  - Geprüft am Simulator mit denselben Wartezeiten und am 02.01.2027 mit der echten CD (HL-DT-ST BH10LS38): Rip nach 48 s beendet, Laufwerksmessung nach 32 s. Eine andere CD las dasselbe Laufwerk danach ohne Lücken (Track 1, 45 s), die Ursache liegt also an der CD oder daran, wie das Laufwerk mit ihr zurechtkommt.
 
 ## Wartet auf Entscheidung
 
