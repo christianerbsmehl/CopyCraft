@@ -22,9 +22,10 @@ const MOST_ARTISTS: usize = 50;
 pub fn url(toc: &Toc) -> Option<String> {
     let id = musicbrainz_id(toc)?;
     let tracks = counted(toc);
+    // `discids` is refused here with status 400, for every disc. The answer has them anyway.
     let mut url = format!(
         "https://{HOST}/ws/2/discid/{id}?fmt=json&cdstubs=no\
-         &inc=artist-credits+labels+recordings+discids"
+         &inc=artist-credits+labels+recordings"
     );
     // The service knows only discs that begin with track 1.
     if tracks.first()?.number == 1 {
@@ -271,7 +272,7 @@ mod tests {
         assert_eq!(
             url(&toc).unwrap(),
             "https://musicbrainz.org/ws/2/discid/49HHV7Eb8UKF3aQiNmu1GR8vKTY-?fmt=json&cdstubs=no\
-             &inc=artist-credits+labels+recordings+discids\
+             &inc=artist-credits+labels+recordings\
              &toc=1+6+95462+150+15363+32314+46592+63414+80489"
         );
     }

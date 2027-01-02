@@ -2,12 +2,13 @@
 
 The format follows [Keep a Changelog](https://keepachangelog.com/), the versions follow [Semantic Versioning](https://semver.org/).
 
-## [0.1.1]
+## [0.1.2]
 
-Names and covers now come by themselves.
+Names and covers now come by themselves. There are no programs of 0.1.1: MusicBrainz refused its requests, which was noticed before they were published.
 
 - Looks up names at MusicBrainz and covers at the Cover Art Archive for real discs, without a click. One switch in the app turns both off
 - Requests to all services now also carry the address of this repository as contact
+- Waits longer for its library when another program uses it or the disk is slow
 
 Known limits:
 
