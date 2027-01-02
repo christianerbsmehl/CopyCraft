@@ -46,7 +46,7 @@ Stand: 01.01.2027
   - Die Bibliothek hat dafür Version 2. Beim ersten Öffnen entsteht eine Sicherung; ältere Fassungen von CopyCraft öffnen sie danach nicht mehr.
   - Während des Auslesens und im Ergebnis sind die Angaben nur zu lesen. In Dateinamen und Tags stehen sie seit CC-091 und CC-090.
 - **CC-076 fertig (01.01.2027):** Mit der gewählten Ausgabe erscheint ihr Titelbild ohne Klick (D62). Ein eigenes Bild aus einer Datei oder per Hineinziehen geht vor und wird für die CD gemerkt, „Entfernen“ ebenso (D63, D64).
-  - Echte CDs fragen das Archiv seit dem 01.01.2027 (D65). Am 02.01.2027 vom Nutzer mit echter CD erprobt; die Tests laufen mit selbst erzeugten Antworten.
+  - Echte CDs fragen das Archiv seit dem 01.01.2027 (D65). Am 02.01.2027 mit echten Ausgaben geprüft, noch nicht mit einer echten CD; die Tests laufen mit selbst erzeugten Antworten.
   - Hineinziehen ist mit nachgestellten Ereignissen im echten Fenster geprüft, noch nicht von Hand aus Explorer und Browser. WebP wird abgelehnt (CC-111).
   - Eine simulierte CD bringt ihr Bild mit: `cd.cover.jpg` oder `cd.cover.png` neben `cd.toml`.
   - Startet der Rip, bevor das Bild da ist, kommen die Dateien ohne Bild.
@@ -61,7 +61,7 @@ Stand: 01.01.2027
   - Geprüft nur mit simulierten CDs.
 - **CC-077 fertig (31.12.2026):** Nach dem Auslesen nennt ein Klick auf das Bild eines Tracks Zeit, Sektoren, Ergebnis, Lesungen, C2 und Grund dieser Stelle (R-U2). „Vorige“ und „Nächste“ gehen alle auffälligen Stellen durch, auch per Tastatur. Im Simulator sind es genau die eingebauten Fehler. Die Zahl der Lesungen gibt es nur für Sektoren, bei denen etwas auffiel.
 - **CC-074 fertig (31.12.2026):** Nach dem Einlegen erscheinen Vorschläge von MusicBrainz ohne Klick, zuerst über die Disc-ID, sonst über ähnliche Tracklängen. Bei mehreren Ausgaben entscheidet der Nutzer mit Land, Datum, Label, Katalognummer und Strichcode. Die Titel stehen danach in der Trackliste, in Dateinamen und Tags.
-  - Echte CDs fragen MusicBrainz seit dem 01.01.2027 nach dem Einlegen von selbst (D65). Gesendet wird nur das Inhaltsverzeichnis. Am 02.01.2027 vom Nutzer mit echter CD erprobt; die Tests laufen mit selbst erzeugten Antworten.
+  - Echte CDs fragen MusicBrainz seit dem 01.01.2027 nach dem Einlegen von selbst (D65). Gesendet wird nur das Inhaltsverzeichnis. Am 02.01.2027 lehnte MusicBrainz am Testrechner jede Anfrage mit Status 400 ab, weil `discids` dort nicht erlaubt ist. Seit 0.1.2 behoben; am selben Tag fand die App dort eine echte CD.
   - Eine simulierte CD bringt ihre Antwort mit: `cd.musicbrainz.json` neben `cd.toml`, Beispiel `apps/desktop/demo/scratched.musicbrainz.json`.
   - Der Schalter „Namen und Titelbild online suchen“ im Bereich „Album“ stellt MusicBrainz und das Cover Art Archive zusammen ab, auch ohne eingelegte CD (D66). Geprüft im echten Fenster mit vorgetäuschtem Laufwerk: Ausgeschaltet wird auch nach einem Neuladen nichts gefragt.
 - **CC-100 fertig (30.12.2026):** Reparatur mit CTDB-Parität (D49). Die CD mit dem Strich, frisch gelesen: 13 von 14 Tracks bestätigt und bitgleich mit `rip4`. In Track 1 bleiben 2 falsche Samples in Sektor 5, den CTDB nicht abdeckt; der Sektor ist als unsicher gemeldet. Ohne Reparatur waren es 20.950 Samples. Zahlen in [measurement-real-drive.md](measurement-real-drive.md).
@@ -104,4 +104,4 @@ Stand: 01.01.2027
 - **CTDB:** an zwei CDs geprüft, eine davon mit Datentrack. Offen sind CDs, deren erster Track nicht bei Sektor 0 beginnt, und eine Reparatur mit 8 statt 16 Prüfworten.
 - **AccurateRip:** Kennungen bei Enhanced CDs und die Zählung in Sektor 450 sind ungeprüft (CC-055).
 - FLAC-Encoder: an echter Musik bisher nur die Größe einer CD gemessen (54,5 %), das Tempo nur an künstlichen Klängen.
-- Kennung für alle Dienste, auch CTDB, ist `CopyCraft/0.1.1 ( https://github.com/christianerbsmehl/CopyCraft )`.
+- Kennung für alle Dienste, auch CTDB, ist `CopyCraft/0.1.2 ( https://github.com/christianerbsmehl/CopyCraft )`.

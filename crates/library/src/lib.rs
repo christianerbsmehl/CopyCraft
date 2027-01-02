@@ -18,8 +18,9 @@ use thiserror::Error;
 
 pub use rips::{Rip, RipEntry, RipId, RipTrack};
 
-/// The app and the command line may use the library at the same time.
-const WAIT_FOR_OTHERS: Duration = Duration::from_secs(5);
+/// The app and the command line may use the library at the same time. Long, because a busy disk can
+/// stall for seconds, and giving up loses what should be saved.
+const WAIT_FOR_OTHERS: Duration = Duration::from_secs(30);
 
 #[derive(Debug, Error)]
 pub enum LibraryError {
